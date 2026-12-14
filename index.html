@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>¡Leah y Lucia te invitan!</title>
+
+    <!-- Vista previa de WhatsApp -->
+    <meta property="og:title" content="🧚🏻‍♀️ ¡Leah y Lucia te invitan a su fiesta!">
+    <meta property="og:description" content="¡Ven a celebrar los 7 años de Leah y los 5 años de Lucia! 💙💚">
+    <meta property="og:image" content="https://estradabrittany68-spec.github.io/Fiesta-leah/tinkerbell.jpg">
+    <meta property="og:image:alt" content="Invitación de cumpleaños de Leah y Lucia">
+    <meta property="og:url" content="https://estradabrittany68-spec.github.io/Fiesta-leah/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Trebuchet MS', sans-serif;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.25), rgba(255,255,255,0.25)),
+                url("tinkerbell.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 25px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .invitacion {
+            width: 100%;
+            max-width: 470px;
+            padding: 30px 22px;
+            text-align: center;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.20);
+            border: 3px solid rgba(255,255,255,0.9);
+        }
+
+        .titulo {
+            color: #639bba;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .decoracion {
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .cumpleanera {
+            margin: 22px 0;
+        }
+
+        .cumpleanera img {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        }
+
+        .leah {
+            color: #398bc5;
+            font-size: 34px;
+            margin-top: 10px;
+        }
+
+        .lucia {
+            color: #54a96c;
+            font-size: 34px;
+            margin-top: 10px;
+        }
+
+        .edad {
+            color: #777;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .mensaje {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 22px 0;
+        }
+
+        .detalles {
+            background: rgba(220, 240, 247, 0.75);
+            border-radius: 18px;
+            padding: 18px 12px;
+            margin: 20px 0;
+            color: #476b7e;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .detalles strong {
+            color: #397b9c;
+        }
+
+        .confirmacion {
+            margin-top: 22px;
+        }
+
+        .confirmacion h2 {
+            color: #639bba;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #b9d6df;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        button {
+            background: #75aeca;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #528eac;
+            transform: scale(1.03);
+        }
+
+        /* Botón de música */
+        .boton-musica {
+            background: linear-gradient(135deg, #75aeca, #82c99a);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 10px auto 20px;
+        }
+
+        .final {
+            color: #777;
+            font-size: 14px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 400px) {
+            .titulo {
+                font-size: 23px;
+            }
+
+            .leah, .lucia {
+                font-size: 29px;
+            }
+
+            .cumpleanera img {
+                width: 125px;
+                height: 125px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Música de la invitación -->
+    <audio id="musica" autoplay loop preload="auto">
+        <source src="musica.mp3.mpeg" type="audio/mpeg">
+        Tu navegador no soporta audio.
+    </audio>
+
+    <main class="invitacion">
+
+        <div class="decoracion">🧚🏻‍♀️ ✨ 🧚🏻‍♀️</div>
+
+        <h1 class="titulo">¡Estás invitado!</h1>
+
+        <p class="subtitulo">
+            A celebrar una tarde mágica llena de alegría.
+        </p>
+
+        <!-- Botón para activar la música si el navegador la bloquea -->
+        <button
+            type="button"
+            id="botonMusica"
+            class="boton-musica"
+            style="display:none;">
+            🎵 Escuchar música 💗
+        </button>
+
+        <!-- Leah -->
+        <section class="cumpleanera">
+            <img src="Periwinckle.jpg" alt="Periwinkle">
+            <h2 class="leah">Leah</h2>
+            <p class="edad">¡Cumple 7 años! 💙</p>
+        </section>
+
+        <div class="decoracion">🦋 🌸 🦋</div>
+
+        <!-- Lucia -->
+        <section class="cumpleanera">
+            <img src="Lucia.jpg" alt="Lucia">
+            <h2 class="lucia">Lucia</h2>
+            <p class="edad">¡Cumple 5 años! 💚</p>
+        </section>
+
+        <p class="mensaje">
+            Queremos compartir contigo este día tan especial.
+            ¡Acompáñanos a celebrar nuestros cumpleaños!
+        </p>
+
+        <div class="detalles">
+            <p>📅 <strong>Domingo 20 de diciembre de 2026</strong></p>
+            <p>⏰ <strong>11:00 de la mañana</strong></p>
+            <p>📍 <strong>Wenslao Domingues, colonia La Isla #5</strong></p>
+        </div>
+
+        <div class="decoracion">✨ 🧚🏻‍♀️ 🌷 ✨</div>
+
+        <!-- Confirmación -->
+        <section class="confirmacion">
+            <h2>¡Confirma tu asistencia!</h2>
+
+            <form action="https://formspree.io/f/xnpvdgly" method="POST">
+
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Tu nombre"
+                    required
+                >
+
+                <textarea
+                    name="mensaje"
+                    placeholder="Déjanos un mensajito (opcional)"
+                ></textarea>
+
+                <button type="submit">
+                    Confirmar asistencia 💌
+                </button>
+
+            </form>
+        </section>
+
+        <p class="final">
+            ¡Te esperamos para vivir una celebración mágica! 💙💚
+        </p>
+
+    </main>
+
+    <!-- Control de reproducción -->
+    <script>
+        const musica = document.getElementById("musica");
+        const botonMusica = document.getElementById("botonMusica");
+
+        // Intentar reproducir automáticamente
+        window.addEventListener("load", function() {
+
+            musica.play().then(() => {
+                botonMusica.style.display = "none";
+            }).catch(() => {
+                botonMusica.style.display = "inline-block";
+            });
+
+        });
+
+        // Reproducir al tocar el botón
+        botonMusica.addEventListener("click", function() {
+
+            musica.play().then(() => {
+                botonMusica.style.display = "none";
+            }).catch(error => {
+                console.log("No se pudo reproducir el audio", error);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
